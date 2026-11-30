@@ -5,6 +5,8 @@ import {
   Building2, User, Clock, ChevronDown, FileSearch
 } from 'lucide-react'
 import { StickyCtaBar } from '@/components/StickyCtaBar'
+import { HeroDiagnose } from '@/components/HeroDiagnose'
+import { Reveal } from '@/components/Reveal'
 
 // ================================================================
 // フリーランス契約書チェッカー ランディングページ
@@ -44,7 +46,7 @@ export default function LandingPage() {
           </div>
           <nav className="hidden md:flex items-center gap-7 text-sm text-slate-500">
             <a href="#how" className="hover:text-slate-900 transition-colors">使い方</a>
-            <a href="#voices" className="hover:text-slate-900 transition-colors">利用者の声</a>
+            <a href="#checks" className="hover:text-slate-900 transition-colors">何を見てくれる？</a>
             <a href="#pricing" className="hover:text-slate-900 transition-colors">料金</a>
             <a href="#faq" className="hover:text-slate-900 transition-colors">よくある質問</a>
           </nav>
@@ -82,36 +84,20 @@ export default function LandingPage() {
                 <span className="text-xs text-slate-400">/ 条文番号つきで指摘</span>
               </div>
 
-              <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 leading-[1.12] mb-6">
-                サインする前に、<br />
-                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                  たった30秒
-                </span>
-                だけ<br className="hidden md:block" />
-                確認してください。
+              {/* 日本語は語の途中でも折り返すため、行ごとに nowrap を付けて
+                  「ん。」だけが次行に残るのを防ぐ。字の大きさは幅に追従させる。 */}
+              <h1 className="font-extrabold text-slate-900 leading-[1.22] tracking-tight mb-6 text-[clamp(2rem,4.6vw,3rem)]">
+                <span className="block whitespace-nowrap">その契約書、</span>
+                <span className="block whitespace-nowrap text-blue-800">違法かもしれません。</span>
               </h1>
 
-              <p className="text-lg text-slate-600 leading-relaxed mb-6 max-w-lg">
-                その業務委託契約書、フリーランス新法に違反しているかもしれません。
-                契約書を貼り付けるだけで、<span className="text-slate-900 font-medium">どの条項が・なぜ問題なのか</span>を
-                条文番号付きでAIが指摘します。
+              {/* モバイルでは診断フォームが下に来るため「右に」とは書かない。
+                  フォームまでの距離が長いと離脱するので、文章も短く保つ。 */}
+              <p className="text-lg text-slate-600 leading-relaxed mb-7 max-w-lg">
+                支払いが90日後、報酬の一方的な減額、いつでも解除——
+                よくある業務委託契約書には、<span className="font-semibold text-slate-900">フリーランス新法に違反する条項</span>が紛れています。
+                貼り付けるだけで、どの条項が・なぜ問題なのかを条文番号つきで指摘します。
               </p>
-
-              <div className="flex flex-col sm:flex-row gap-3 mb-5">
-                <Link
-                  href="/try"
-                  className="group inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-4 rounded-xl font-bold text-base transition-all shadow-lg shadow-blue-600/25"
-                >
-                  無料で1回診断してみる
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-                <Link
-                  href="/signup?next=/pricing"
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 px-8 py-4 rounded-xl font-medium text-base transition-all border border-slate-200 shadow-sm"
-                >
-                  300円で本診断する
-                </Link>
-              </div>
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
                 <span className="inline-flex items-center gap-1.5">
@@ -126,92 +112,9 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* 右：実写真＋診断結果モックアップ（製品を見せる） */}
-            <div className="animate-float-up lg:pl-4" style={{ animationDelay: '0.12s' }}>
-              {/* 実際に使っている人の写真 */}
-              <div className="relative mb-5 rounded-2xl overflow-hidden shadow-xl shadow-slate-300/40 border border-slate-200">
-                <Image
-                  src="/images/lp-hero.webp"
-                  alt="自宅の仕事机でノートパソコンを使い、契約書を確認しているフリーランス"
-                  width={1200}
-                  height={655}
-                  priority
-                  className="w-full h-auto object-cover"
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                />
-              </div>
-
-              <div className="relative">
-                {/* 背面の装飾カード */}
-                <div className="absolute -inset-3 bg-gradient-to-tr from-blue-600/10 to-indigo-600/10 rounded-[26px] blur-xl" />
-
-                <div className="relative rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-300/40 overflow-hidden">
-                  {/* ウィンドウ風ヘッダー */}
-                  <div className="flex items-center gap-1.5 px-4 h-10 border-b border-slate-100 bg-slate-50/80">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                    <span className="ml-3 text-[11px] text-slate-400 flex items-center gap-1">
-                      <Shield className="h-3 w-3" /> 診断結果
-                    </span>
-                    <span className="ml-auto inline-flex items-center gap-1 text-[11px] text-emerald-600 font-medium">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />完了・28秒
-                    </span>
-                  </div>
-
-                  <div className="p-5 space-y-3">
-                    {/* サマリー */}
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-medium text-slate-500">業務委託契約書.pdf</span>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-red-600 bg-red-50 border border-red-100 px-2 py-0.5 rounded-full">
-                        <AlertTriangle className="h-3 w-3" />要修正 2件
-                      </span>
-                    </div>
-
-                    {/* 違反カード1 */}
-                    <div className="rounded-xl border border-red-100 bg-red-50/60 p-3.5">
-                      <div className="flex items-start gap-2.5">
-                        <AlertTriangle className="h-4 w-4 text-red-500 mt-0.5 shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-[13px] font-bold text-slate-900">支払期日が「納品後90日」になっています</p>
-                          <p className="text-[11px] text-red-600 mt-0.5">第4条違反の可能性 ― 支払期日は受領後60日以内が上限</p>
-                          <div className="mt-2 rounded-lg bg-white border border-slate-100 p-2 text-[11px] text-slate-600">
-                            <span className="text-emerald-600 font-medium">修正案：</span>「報酬は成果物の受領日から起算して60日以内に支払う」
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 違反カード2 */}
-                    <div className="rounded-xl border border-amber-100 bg-amber-50/60 p-3.5">
-                      <div className="flex items-start gap-2.5">
-                        <AlertTriangle className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-[13px] font-bold text-slate-900">「即日解約可能」の条項があります</p>
-                          <p className="text-[11px] text-amber-600 mt-0.5">第16条 ― 中途解除は30日前の予告が義務です</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 適合カード */}
-                    <div className="rounded-xl border border-emerald-100 bg-emerald-50/50 p-3.5">
-                      <div className="flex items-center gap-2.5">
-                        <CheckCircle className="h-4 w-4 text-emerald-500 shrink-0" />
-                        <p className="text-[13px] font-medium text-slate-700">取引条件の書面明示（第3条）は適合しています</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 浮遊する信頼バッジ */}
-                <div className="absolute -bottom-4 -left-4 hidden sm:flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xl">
-                  <Clock className="h-4 w-4 text-blue-600" />
-                  <div className="leading-none">
-                    <p className="text-[11px] text-slate-400">平均診断時間</p>
-                    <p className="text-sm font-bold text-slate-900">約30秒</p>
-                  </div>
-                </div>
-              </div>
+            {/* 右：その場で診断できるフォーム（移動せずに結果まで見せる） */}
+            <div className="lg:pl-4">
+              <HeroDiagnose />
             </div>
           </div>
         </section>
@@ -356,54 +259,71 @@ export default function LandingPage() {
         </section>
 
         {/* ================================================================
-            利用者の声
+        {/* ================================================================
+            何を見てくれるのか（指摘できる条項を具体的に示す）
+            実績がないうちに体験談を載せると景品表示法に触れるため、
+            「実際に検出できる条項」を代わりに示して信頼を得る。
         ================================================================ */}
-        <section id="voices" className="border-y border-slate-200 bg-white py-20">
+        <Reveal>
+        <section id="checks" className="border-y border-slate-200 bg-white py-20">
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-2xl mb-12">
-              <span className="text-xs font-semibold text-blue-600 tracking-wide uppercase">Voices</span>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mt-2">使った人の声</h2>
-              <p className="text-slate-500 mt-3">実際の体験をそのまま掲載しています。</p>
+              <span className="text-xs font-semibold text-blue-700 tracking-wide uppercase">What we check</span>
+              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mt-2">実際に見つけている、危ない条項</h2>
+              <p className="text-slate-600 mt-3">
+                フリーランス新法・下請法の条文に照らして、次のような条項を根拠つきで指摘します。
+              </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
               {[
                 {
-                  name: '田中さん', role: 'Webデザイナー・フリーランス歴3年', photo: '/images/face1.webp',
-                  text: '「支払いは納品確認後120日以内」という条項を見落としていました。指摘してもらって初めて気づき、交渉して60日に修正。数百円でこれは安すぎます。',
+                  clause: '「検収完了日から90日以内に支払う」',
+                  law: 'フリーランス新法 第4条',
+                  why: '報酬は受領日から60日以内に支払う必要があります。90日は明確な違反です。',
                 },
                 {
-                  name: '山田さん', role: 'エンジニア・副業フリーランス', photo: '/images/face2.webp',
-                  text: '初めての業務委託で何を見ればいいかわからなかった。「即日解約可能」が違反だと教えてもらえて、30日前予告の文言にちゃんと直せました。',
+                  clause: '「甲はいつでも直ちに本契約を解除できる」',
+                  law: 'フリーランス新法 第16条',
+                  why: '6か月以上の契約では、原則30日前までの予告が必要です。',
                 },
                 {
-                  name: '鈴木さん', role: 'ライター・フリーランス歴10年', photo: '/images/face3.webp',
-                  text: '10年やってても見落とすんだな、と。ベテランほど「これくらい普通」と流してしまうので、契約のたびに使っています。',
+                  clause: '「甲は自己の都合により報酬を減額できる」',
+                  law: 'フリーランス新法 第5条',
+                  why: '受託者の責任がないのに報酬を減らすことは禁止されています。',
                 },
-              ].map(({ name, role, photo, text }) => (
-                <div key={name} className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50/50 p-6 shadow-sm">
-                  <span className="text-3xl leading-none text-slate-300 font-serif mb-2" aria-hidden="true">&ldquo;</span>
-                  <p className="text-sm text-slate-700 leading-relaxed flex-1 mb-5">{text}</p>
-                  <div className="flex items-center gap-3 pt-4 border-t border-slate-200">
-                    <Image
-                      src={photo}
-                      alt={`${name}の写真`}
-                      width={300}
-                      height={300}
-                      loading="lazy"
-                      className="h-11 w-11 rounded-full object-cover border border-slate-200"
-                      sizes="44px"
-                    />
-                    <div className="leading-tight">
-                      <p className="text-sm font-semibold text-slate-900">{name}</p>
-                      <p className="text-xs text-slate-400">{role}</p>
-                    </div>
-                  </div>
+                {
+                  clause: '「無償で何度でも修正に応じるものとする」',
+                  law: 'フリーランス新法 第5条',
+                  why: '不当なやり直しの強制にあたる可能性があります。',
+                },
+                {
+                  clause: '「納品後いつでも成果物を返品できる」',
+                  law: 'フリーランス新法 第5条',
+                  why: '受託者に責任がない返品は禁止されています。',
+                },
+                {
+                  clause: '取引条件を明示した書面・メールがない',
+                  law: 'フリーランス新法 第3条',
+                  why: '業務内容・報酬額・支払期日などの明示は発注者の義務です。',
+                },
+              ].map(({ clause, law, why }) => (
+                <div key={clause} className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50/60 p-6">
+                  <p className="text-sm font-bold text-slate-900 leading-relaxed">{clause}</p>
+                  <span className="mt-3 inline-flex w-fit items-center rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700">
+                    {law}
+                  </span>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{why}</p>
                 </div>
               ))}
             </div>
+
+            <p className="mt-8 text-xs text-slate-500">
+              AIによる参考情報の提供であり、法律相談ではありません。最終的な判断は弁護士等にご相談ください。
+            </p>
           </div>
         </section>
+        </Reveal>
 
         {/* ================================================================
             比較（弁護士 / 汎用AI / 本サービス）
