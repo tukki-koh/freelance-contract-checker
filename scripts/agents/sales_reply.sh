@@ -146,7 +146,7 @@ REPLY:
 <返信本文。interested/question以外のときは空にする>
 """
     payload = json.dumps({
-        "model": "claude-sonnet-5", "max_tokens": 4000,
+        "model": "claude-sonnet-5", "max_tokens": 8000,
         "output_config": {"effort": "low"},
         "messages": [{"role": "user", "content": prompt}],
     }).encode()
