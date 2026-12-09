@@ -227,6 +227,54 @@ export function LandingSections() {
         </div>
       </section>
 
+      {/* ── よくある質問（申込前の不安をここで潰す）────────── */}
+      {/* layout.tsx の FAQ 構造化データと内容を一致させること。
+          ページから消すと、検索結果に出る内容とページが食い違う。 */}
+      <section id="faq" className="border-t border-white/[0.06] px-5 py-20 sm:px-6 lg:py-28">
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="text-[clamp(1.6rem,3.4vw,2.4rem)] font-bold leading-[1.4] tracking-tight">
+              使う前に、よくいただく質問
+            </h2>
+          </Reveal>
+
+          <dl className="mt-10 divide-y divide-white/10 border-y border-white/10">
+            {[
+              {
+                q: 'AIの判断を信用していいのですか？',
+                a: '法律相談ではなく、一次チェックのためのツールです。指摘には必ず根拠の条文番号を添えるので、ご自身で条文を確認できます。重要な契約の最終判断は弁護士等にご相談ください。',
+              },
+              {
+                q: '契約書をアップロードして大丈夫ですか？',
+                a: '無料診断では契約書の本文を保存しません（診断件数などの統計のみ記録します）。通信はSSLで暗号化されています。',
+              },
+              {
+                q: 'ChatGPTなどの汎用AIではだめですか？',
+                a: '汎用AIは条文番号を誤ることがあり、根拠が示されないため交渉材料になりません。本サービスはフリーランス新法・下請法の条文に照らして判定し、該当箇所と条文番号を示します。',
+              },
+              {
+                q: 'PDFの契約書も診断できますか？',
+                a: 'はい。PDF・画像（JPG/PNG）・テキスト貼り付けに対応しています。画質が極端に低い場合は精度が下がることがあります。',
+              },
+              {
+                q: '発注する側でも使えますか？',
+                a: 'はい。フリーランスに業務委託している企業が、自社の契約書がフリーランス新法・下請法に準拠しているかを確認する用途にも使えます。',
+              },
+              {
+                q: '弁護士に相談するのとどう違いますか？',
+                a: '弁護士への相談は正確ですが、費用と時間がかかります。本サービスは「どの条項が・なぜ問題か」を条文番号つきで素早く把握するための一次チェックです。',
+              },
+            ].map(({ q, a }) => (
+              <div key={q} className="py-6">
+                <dt className="text-[15px] font-bold text-slate-100">{q}</dt>
+                <dd className="mt-2.5 text-[14px] leading-[1.95] text-slate-400">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* ── 最後のCTA ──────────────────────────────────── */}
       <section className="relative isolate overflow-hidden border-t border-white/[0.06] px-5 py-24 sm:px-6 lg:py-32">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -249,6 +297,7 @@ export function LandingSections() {
           </p>
           <Link
             href="/try"
+            onClick={() => window.gtag?.('event', 'cta_click', { location: 'final' })}
             className="group mt-10 inline-flex min-h-[56px] items-center justify-center gap-2.5 rounded-xl bg-white px-8 text-[15px] font-bold text-[#070B16] shadow-[0_10px_40px_-10px_rgba(96,165,250,0.6)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             無料で診断する

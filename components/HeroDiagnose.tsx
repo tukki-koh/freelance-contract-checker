@@ -6,6 +6,10 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { AlertTriangle, ArrowRight, Loader2, Lock, Scale, ShieldCheck, Sparkles } from 'lucide-react'
 import type { TrialResult } from '@/types'
 
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void }
+}
+
 // 契約書を貼り付けてその場で診断する。
 // これまでは「/try へ移動 → 貼り付け → 診断」で、最初のクリックで大半が離脱していた。
 // ファーストビューで結果まで見せきる。
@@ -44,15 +48,24 @@ export function HeroDiagnose() {
     }
     setState('loading')
     setMessage('')
+    // 診断→登録→購入の各段をGA4で数える。どこで落ちているかを数字で見るため。
+    window.gtag?.('event', 'trial_start', { location: 'lp_inline' })
     try {
       const fd = new FormData()
       fd.append('text', text)
       const res = await fetch('/api/try', { method: 'POST', body: fd })
       const data = await res.json()
       if (!res.ok) throw new Error(data?.error ?? '診断に失敗しました')
-      setResult(data.trial as TrialResult)
+      const trial = data.trial as TrialResult
+      setResult(trial)
       setState('done')
+      window.gtag?.('event', 'trial_complete', {
+        location: 'lp_inline',
+        risk: trial.risk_level,
+        locked: trial.locked_violations.length + trial.locked_missing.length,
+      })
     } catch (e) {
+      window.gtag?.('event', 'trial_error', { location: 'lp_inline' })
       setState('error')
       setMessage(e instanceof Error ? e.message : '診断に失敗しました。時間をおいて試してください。')
     }
@@ -168,6 +181,10 @@ export function HeroDiagnose() {
                     </p>
                     <Link
                       href="/signup?next=/pricing&plan=single"
+                      onClick={() => window.gtag?.('event', 'trial_unlock_click', {
+                        location: 'lp_inline',
+                        locked: result.locked_violations.length + result.locked_missing.length,
+                      })}
                       className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-bold text-[#070B16] hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-400/30"
                     >
                       残りの指摘と修正案を見る <ArrowRight className="h-4 w-4" aria-hidden="true" />

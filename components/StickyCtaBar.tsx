@@ -4,6 +4,10 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void }
+}
+
 // スマホでスクロールしたときだけ出る追従CTA。
 // 濃紺のページに合わせて暗色にする。行き先はヒーローと同じ /try の1つだけ。
 export function StickyCtaBar() {
@@ -27,6 +31,7 @@ export function StickyCtaBar() {
         </div>
         <Link
           href="/try"
+          onClick={() => window.gtag?.('event', 'cta_click', { location: 'sticky' })}
           className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-xl bg-white px-5 text-[13px] font-bold text-[#070B16] transition-colors active:bg-slate-200"
         >
           無料で診断

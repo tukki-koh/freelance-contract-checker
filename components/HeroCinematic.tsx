@@ -4,6 +4,10 @@ import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ShieldCheck, FileWarning, ScrollText } from 'lucide-react'
 
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void }
+}
+
 // ヒーロー。濃紺〜黒の一枚画面で、見出しと診断結果の実物プレビューだけを置く。
 // 操作は「無料で診断する」の1つに絞る。
 //
@@ -111,6 +115,7 @@ export function HeroCinematic() {
           >
             <Link
               href="/try"
+              onClick={() => window.gtag?.('event', 'cta_click', { location: 'hero' })}
               className="group inline-flex min-h-[56px] items-center justify-center gap-2.5 rounded-xl bg-white px-8 text-[15px] font-bold text-[#070B16] shadow-[0_10px_40px_-10px_rgba(96,165,250,0.6)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               無料で診断する
