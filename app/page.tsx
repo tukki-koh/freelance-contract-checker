@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Shield } from 'lucide-react'
 import { StickyCtaBar } from '@/components/StickyCtaBar'
+import { ExitIntent } from '@/components/ExitIntent'
 import { HeroCinematic } from '@/components/HeroCinematic'
 import { LandingSections } from '@/components/LandingSections'
 
@@ -71,6 +72,7 @@ export default function LandingPage() {
       </main>
 
       <StickyCtaBar />
+      <ExitIntent />
 
       {/* ================================================================
           フッター
@@ -87,6 +89,9 @@ export default function LandingPage() {
             <p className="text-xs text-slate-500">
               AIによる一次チェックツールです。重要な契約の最終判断は弁護士にご相談ください。
             </p>
+            <Link href="/checklist" className="mt-2 mr-4 inline-flex min-h-[44px] items-center text-xs text-slate-400 underline hover:text-white">
+              無料の契約書チェックリスト
+            </Link>
             <Link href="/legal" className="mt-2 inline-flex min-h-[44px] items-center text-xs text-slate-400 underline hover:text-white">
               特定商取引法に基づく表記
             </Link>
